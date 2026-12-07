@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare | Clinic Portal</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✚</span><div><strong>MediCare</strong><small>CLINIC PORTAL</small></div></div>
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-link active" data-view="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav-link" data-view="patients">♙ <span>Patients</span></button>
+    <button class="nav-link" data-view="appointments">▣ <span>Appointments</span></button>
+    <div class="sidebar-bottom"><div class="avatar">AD</div><div><strong>Clinic Admin</strong><small>Administrator</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">CLINIC MANAGEMENT</p><h1 id="page-title">Dashboard</h1></div><div class="top-date" id="today-label"></div></header>
+    <section id="dashboard-view" class="view">
+      <div class="welcome"><div><p class="eyebrow light">YOUR CLINIC AT A GLANCE</p><h2>Welcome back</h2><p>Here is what is happening at your clinic today.</p></div><div class="welcome-mark">✚</div></div>
+      <div class="stats">
+        <article class="stat-card"><span class="stat-icon blue">♙</span><p>Total patients</p><strong id="total-patients">0</strong><small>Registered patient records</small></article>
+        <article class="stat-card"><span class="stat-icon purple">▣</span><p>All appointments</p><strong id="total-appointments">0</strong><small>Appointments recorded</small></article>
+        <article class="stat-card"><span class="stat-icon green">◷</span><p>Booked appointments</p><strong id="booked-appointments">0</strong><small>Awaiting consultation</small></article>
+        <article class="stat-card"><span class="stat-icon orange">☀</span><p>Today's schedule</p><strong id="today-appointments">0</strong><small>Scheduled for today</small></article>
+      </div>
+      <div class="panel"><div class="panel-heading"><div><h3>Quick actions</h3><p>Keep your clinic organised</p></div></div><div class="quick-actions"><button class="action-card" data-view="patients"><span>＋</span><b>Register a patient</b><small>Add a new patient record</small></button><button class="action-card" data-view="appointments"><span>▣</span><b>Book an appointment</b><small>Schedule a consultation</small></button></div></div>
+    </section>
+    <section id="patients-view" class="view hidden">
+      <div class="section-tools"><div><h2>Patient records</h2><p>Register and find clinic patients.</p></div><button class="primary" id="show-patient-form">＋ Add patient</button></div>
+      <div id="patient-form-wrap" class="panel hidden"><h3>New patient</h3><form id="patient-form" class="form-grid"><label>Full name<input name="fullName" required maxlength="100" placeholder="e.g. Ada Okafor"></label><label>Email address<input name="email" type="email" required placeholder="ada@example.com"></label><label>Phone number<input name="phone" required maxlength="20" placeholder="08012345678"></label><label>Date of birth<input name="dateOfBirth" type="date"></label><div class="form-actions"><button type="button" class="secondary" id="cancel-patient">Cancel</button><button class="primary">Save patient</button></div></form></div>
+      <div class="panel"><div class="table-tools"><h3>All patients</h3><input id="patient-search" placeholder="Search name, email or phone..."></div><div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>EMAIL</th><th>PHONE</th><th>DATE OF BIRTH</th></tr></thead><tbody id="patient-table"></tbody></table></div></div>
+    </section>
+    <section id="appointments-view" class="view hidden">
+      <div class="section-tools"><div><h2>Appointment schedule</h2><p>Book and manage patient consultations.</p></div><button class="primary" id="show-appointment-form">＋ Book appointment</button></div>
+      <div id="appointment-form-wrap" class="panel hidden"><h3>New appointment</h3><form id="appointment-form" class="form-grid"><label>Patient<select name="patientId" id="appointment-patient" required><option value="">Choose patient</option></select></label><label>Doctor's name<input name="doctorName" required placeholder="Dr. James"></label><label>Date and time<input name="appointmentDate" type="datetime-local" required></label><label>Reason for visit<input name="reason" required maxlength="250" placeholder="General consultation"></label><div class="form-actions"><button type="button" class="secondary" id="cancel-appointment">Cancel</button><button class="primary">Save appointment</button></div></form></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Upcoming and recent appointments</h3><p>Update each appointment as it progresses.</p></div></div><div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>DOCTOR</th><th>DATE & TIME</th><th>REASON</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="appointment-table"></tbody></table></div></div>
+    </section>
+    <div id="toast" class="toast hidden"></div>
+    <footer>© 2026 MediCare Clinic Portal <span>Built with Java · Spring Boot · MySQL</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
