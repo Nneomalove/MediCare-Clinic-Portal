@@ -95,13 +95,6 @@ Example appointment JSON:
 }
 ```
 
-## Push to GitHub
-Create an empty GitHub repository, then run:
-```powershell
-git init
-git add .
-git commit -m "Build MediCare clinic portal with Spring Boot"
-git branch -M main
 git remote add origin https://github.com/YOUR-USERNAME/medicare-clinic-portal.git
 git push -u origin main
 ```
